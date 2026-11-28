@@ -5,7 +5,7 @@ import WetterLeiste from '../komponenten/WetterLeiste.tsx';
 import BuchungsEntwurf from '../komponenten/BuchungsEntwurf.tsx';
 import BuchungsListe from '../komponenten/BuchungsListe.tsx';
 import KachelListe from '../komponenten/KachelListe.tsx';
-import type { Buchung, Buchungsentwurf, Kachel } from '../typen/buchung.ts';
+import type { Buchung, Buchungsentwurf, Kachel, Trainer } from '../typen/buchung.ts';
 import useAI from '../hooks/useAI.ts';
 import useWetter from '../hooks/useWetter.ts';
 import { erstelleBrunoPrompt } from '../utils/brunoPrompt.ts';
@@ -22,20 +22,34 @@ import {
   formatiereUhrzeit,
 } from '../utils/formatierung.ts';
 
-function PlatzBuchung(): React.JSX.Element {
-  const leererEntwurf: Buchungsentwurf = {
-    art: null,
-    spielform: null,
-    datum: null,
-    uhrzeit: null,
-    platzId: null,
-    namen: [],
-    trainerId: null,
-    geraete: [],
-  };
+// Leerer Entwurf (ausserhalb der Komponente, wird nicht bei jedem Rendern neu erstellt)
+const leererEntwurf: Buchungsentwurf = {
+  art: null,
+  spielform: null,
+  datum: null,
+  uhrzeit: null,
+  platzId: null,
+  namen: [],
+  trainerId: null,
+  geraete: [],
+};
 
-  // jetzt fuellt Bruno den Entwurf, deshalb keine Testdaten mehr
-  const [entwurf, setEntwurf] = useState<Buchungsentwurf>(leererEntwurf);
+function PlatzBuchung(): React.JSX.Element {
+  // Kommt man von der Trainerseite, steht im state, welcher Trainer gewaehlt wurde
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Den Trainer nur EINMAL beim ersten Rendern auslesen (Funktion in useState).
+  // Danach aendert er sich nicht mehr, auch wenn der state geloescht wird.
+  const [startTrainer] = useState<Trainer | null>(() => {
+    const state = location.state as { trainerId?: string } | null;
+    return trainerListe.find((t) => t.id === state?.trainerId) ?? null;
+  });
+
+  // Mit Trainer gleich als Training vorausfuellen, sonst leer
+  const [entwurf, setEntwurf] = useState<Buchungsentwurf>(() =>
+    startTrainer ? { ...leererEntwurf, art: 'training', trainerId: startTrainer.id } : leererEntwurf
+  );
 
   // meine eigenen Buchungen (am Anfang leer)
   const [buchungen, setBuchungen] = useState<Buchung[]>([]);
@@ -197,29 +211,28 @@ function PlatzBuchung(): React.JSX.Element {
     setBuchungen(buchungen.filter((b) => b.id !== id));
   };
 
-  // Kommt man von der Trainerseite, steht im state, welcher Trainer gewaehlt wurde.
-  // Dann gleich Training mit diesem Trainer eintragen und Bruno Bescheid sagen.
-  const location = useLocation();
-  const navigate = useNavigate();
+  // handleSenden ist bei jedem Rendern eine neue Funktion. Damit der Effekt unten nicht
+  // jedes Mal neu startet, merken wir uns immer die aktuelle Version in einem Ref.
+  const handleSendenRef = useRef(handleSenden);
+  useEffect(() => {
+    handleSendenRef.current = handleSenden;
+  });
+
   // Merker, damit die Nachricht nur einmal geschickt wird
   // (im StrictMode laeuft useEffect beim Entwickeln zweimal)
   const trainerSchonGesendet = useRef<boolean>(false);
 
+  // Kommt man mit einem Trainer von der Trainerseite: Bruno einmal Bescheid sagen.
+  // startTrainer und navigate aendern sich nicht, der Effekt laeuft also nur am Anfang.
   useEffect(() => {
-    const state = location.state as { trainerId?: string } | null;
-    const trainer = trainerListe.find((t) => t.id === state?.trainerId);
-    if (!trainer || trainerSchonGesendet.current) return;
+    if (!startTrainer || trainerSchonGesendet.current) return;
     trainerSchonGesendet.current = true;
 
-    setEntwurf({ ...leererEntwurf, art: 'training', trainerId: trainer.id });
-    handleSenden(`Ich möchte ein Training mit ${trainer.name} buchen.`);
+    handleSendenRef.current(`Ich möchte ein Training mit ${startTrainer.name} buchen.`);
 
     // state wieder loeschen, sonst kommt die Nachricht beim Neuladen nochmal
     navigate('.', { replace: true, state: null });
-    // leeres Array: nur einmal beim Oeffnen der Seite ausfuehren. Die Warnung wegen
-    // fehlender Abhaengigkeiten ist hier Absicht (Oxlint versteht eslint-disable)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [startTrainer, navigate]);
 
   return (
     <section>

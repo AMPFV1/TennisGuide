@@ -22,8 +22,21 @@ export function entferneDatenblock(text: string): string {
   return text;
 }
 
-// JSON aus dem Block holen (wird fuer Entwurf und Kacheln gebraucht)
-function holeJson(text: string): any {
+// Prueft, ob ein Wert ein Objekt ist (und kein Array oder null).
+// Danach darf TypeScript auf die Felder zugreifen, die aber noch "unknown" sind.
+function istObjekt(wert: unknown): wert is Record<string, unknown> {
+  return typeof wert === 'object' && wert !== null && !Array.isArray(wert);
+}
+
+// Prueft, ob ein Wert ein Text ist (fuer filter, damit ein string[] herauskommt)
+function istText(wert: unknown): wert is string {
+  return typeof wert === 'string';
+}
+
+// JSON aus dem Block holen (wird fuer Entwurf und Kacheln gebraucht).
+// Rueckgabe ist "unknown" statt "any": Wir wissen nicht, was die KI schickt,
+// deshalb muss jedes Feld vor der Verwendung geprueft werden.
+function holeJson(text: string): unknown {
   const treffer = text.match(/<daten>([\s\S]*?)<\/daten>/);
   if (!treffer) return null;
 
@@ -38,8 +51,9 @@ function holeJson(text: string): any {
 // Liest den Block aus und gibt nur die Felder zurueck, die auch Sinn ergeben
 export function leseDatenblock(text: string): Partial<Buchungsentwurf> | null {
   const daten = holeJson(text);
-  const e = daten?.entwurf;
-  if (!e || typeof e !== 'object') return null;
+  if (!istObjekt(daten)) return null;
+  const e = daten.entwurf;
+  if (!istObjekt(e)) return null;
 
   // nur uebernehmen, was den richtigen Typ hat
   const ergebnis: Partial<Buchungsentwurf> = {};
@@ -48,9 +62,9 @@ export function leseDatenblock(text: string): Partial<Buchungsentwurf> | null {
   if (typeof e.datum === 'string') ergebnis.datum = e.datum;
   if (typeof e.uhrzeit === 'number') ergebnis.uhrzeit = e.uhrzeit;
   if (typeof e.platzId === 'string') ergebnis.platzId = e.platzId;
-  if (Array.isArray(e.namen)) ergebnis.namen = e.namen.filter((n: unknown) => typeof n === 'string');
+  if (Array.isArray(e.namen)) ergebnis.namen = e.namen.filter(istText);
   if (typeof e.trainerId === 'string') ergebnis.trainerId = e.trainerId;
-  if (Array.isArray(e.geraete)) ergebnis.geraete = e.geraete.filter((g: unknown) => typeof g === 'string');
+  if (Array.isArray(e.geraete)) ergebnis.geraete = e.geraete.filter(istText);
 
   return ergebnis;
 }
@@ -58,11 +72,11 @@ export function leseDatenblock(text: string): Partial<Buchungsentwurf> | null {
 // Liest die Kacheln aus dem Block (Vorschlaege zum Anklicken)
 export function leseKacheln(text: string): Kachel[] {
   const daten = holeJson(text);
-  if (!daten || !Array.isArray(daten.kacheln)) return [];
+  if (!istObjekt(daten) || !Array.isArray(daten.kacheln)) return [];
 
   const kacheln: Kachel[] = [];
-  for (const k of daten.kacheln) {
-    if (!k || typeof k !== 'object') continue;
+  for (const k of daten.kacheln as unknown[]) {
+    if (!istObjekt(k)) continue;
 
     if (k.typ === 'art' && (k.art === 'spielen' || k.art === 'training')) {
       kacheln.push({ typ: 'art', art: k.art });
