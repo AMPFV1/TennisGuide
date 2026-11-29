@@ -64,12 +64,31 @@ Danach im Browser <http://localhost:5173> öffnen.
 
 ### API-Schlüssel
 
-Die Datei `.env` im Projektstamm enthält den Schlüssel und ist über `.gitignore` vom Repository
-ausgeschlossen. Sie wird **nicht** eingecheckt.
+Bruno ist ein KI-Chatbot und braucht dafür einen eigenen API-Schlüssel von OpenRouter. Der Schlüssel
+gehört **nicht** ins Repository, jede Person legt ihren eigenen an.
 
+**So kommst du an einen Schlüssel**
+
+1. Auf <https://openrouter.ai> ein Konto erstellen (Anmeldung mit E-Mail, Google oder GitHub).
+2. Unter <https://openrouter.ai/keys> auf **Create Key** klicken und einen Namen vergeben
+   (zum Beispiel `tennisguide`).
+3. Den Schlüssel sofort kopieren. Er beginnt mit `sk-or-` und wird nur einmal angezeigt.
+4. In `.env` eintragen (die Datei entsteht durch `cp .env.example .env`):
+
+   ```bash
+   VITE_OPENROUTER_API_KEY=sk-or-...
+   ```
+
+5. Den Entwicklungsserver neu starten, denn Vite liest `.env` nur beim Start.
+
+Die Datei `.env` im Projektstamm ist über `.gitignore` vom Repository ausgeschlossen und wird
+**nicht** eingecheckt. Den Schlüssel auch nicht in Chats, Screenshots oder Issues teilen.
+
+Bruno nutzt das kostenlose Modell `nvidia/nemotron-3.5-super-vl:free`. Kostenlose Modelle haben
+Anfragegrenzen. Kommt der Hinweis, Bruno habe gerade viel zu tun, kurz warten und es erneut
+versuchen. Ob ein `:free`-Modell aktuell verfügbar ist, steht auf <https://openrouter.ai/models>.
 
 Ohne Schlüssel startet die App trotzdem, Bruno antwortet dann mit einer Fehlermeldung.
-Nach Änderungen an `.env` muss der Entwicklungsserver neu gestartet werden.
 
 ## Build und Vorschau
 
