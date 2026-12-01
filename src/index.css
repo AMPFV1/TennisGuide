@@ -126,6 +126,11 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+/* main wird nur per Skript fokussiert (Seitenwechsel, Skip-Link) und ist nicht bedienbar,
+   deshalb kein Fokusrahmen um die ganze Seite */
+main:focus {
+  outline: none;
+}
 .seitenfuss {
   padding: 1.5rem 1rem;
   background-color: var(--gruen-dunkel);

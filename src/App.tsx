@@ -1,19 +1,33 @@
 // src/App.tsx
 // Haupt-Komponente: Navigation und die Routen fuer die Seiten
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navigation from './komponenten/Navigation.tsx';
 import Startseite from './seiten/Startseite.tsx';
 import PlatzBuchung from './seiten/PlatzBuchung.tsx';
 import TrainerUebersicht from './seiten/TrainerUebersicht.tsx';
 
 function App(): React.JSX.Element {
+  const { pathname } = useLocation();
+  const hauptRef = useRef<HTMLElement | null>(null);
+  const letzterPfad = useRef<string>(pathname);
+
+  // Nach einem Seitenwechsel den Fokus auf den Hauptinhalt setzen. Sonst bleibt er
+  // auf dem angeklickten Link, und Tastatur- und Screenreader-Nutzer merken nicht,
+  // dass sich die Seite geändert hat. Beim ersten Laden passiert nichts.
+  useEffect(() => {
+    if (letzterPfad.current === pathname) return;
+    letzterPfad.current = pathname;
+    hauptRef.current?.focus();
+  }, [pathname]);
+
   return (
     <>
       <a className='skip-link' href='#inhalt'>
         Zum Inhalt springen
       </a>
       <Navigation />
-      <main id='inhalt' tabIndex={-1}>
+      <main id='inhalt' tabIndex={-1} ref={hauptRef}>
         <Routes>
           <Route path='/' element={<Startseite />} />
           <Route path='/plaetze' element={<PlatzBuchung />} />
