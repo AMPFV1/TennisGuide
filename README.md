@@ -26,7 +26,8 @@ Verein und zu den Grundlagen des Tennisspiels und buchen Plätze, ohne Formulare
   (Zeitraum heute bis +7 Tage, keine vergangene Uhrzeit, Platz, Trainer und Geräte frei,
   Außenplätze bei Regen gesperrt). Schlägt die Prüfung fehl, erfährt Bruno davon und
   schlägt eine Alternative vor.
-- **Wetterleiste mit echter Vorhersage** (Open-Meteo, heute + 7 Tage). Bei Regen und Schnee sind die
+- **Wetterleiste mit echter Vorhersage** für Wien (Open-Meteo, heute + 7 Tage). Den Ort ändert man in
+  `src/daten/verein.ts`. Unter der Leiste steht der Quellenhinweis, den Open-Meteo verlangt (CC BY 4.0). Bei Regen und Schnee sind die
   Außenplätze gesperrt. Beim Laden zeigt die Leiste Platzhalter, bei einem Fehler eine
   verständliche Meldung mit „Nochmal versuchen“. Bruno kennt dieselbe Vorhersage.
 - **Eigene Buchungen** werden aufgelistet und lassen sich stornieren.
