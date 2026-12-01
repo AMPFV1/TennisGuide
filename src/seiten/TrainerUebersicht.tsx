@@ -2,8 +2,11 @@
 // (heisst nicht "Trainer.tsx", weil es den Typ Trainer schon gibt)
 import { Link } from 'react-router-dom';
 import { trainerListe } from '../daten/trainer.ts';
+import useDokumentTitel from '../hooks/useDokumentTitel.ts';
 
 function TrainerUebersicht(): React.JSX.Element {
+  useDokumentTitel('Trainer');
+
   return (
     <>
       <section className='hero' aria-label='Unsere Trainer'>
