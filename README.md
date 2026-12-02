@@ -176,13 +176,10 @@ Für einen echten Einsatz im Verein wären noch nötig:
 
 ## Aufgabenverteilung
 
-> **Offen:** Bitte vor der Abgabe von beiden Personen ausfüllen. Es zählen erkennbare,
-> gleichwertige Commits im Repository.
-
 | Person          | Aufgaben                                                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Jürgen          | Projektaufbau (Vite, React, Router), Startseite und Styling aus ESA 1, Platzbuchung, `useAI`-Hook und Streaming, Bruno-Prompt, Datenblock, Verfügbarkeitsprüfung, Kacheln, Chatbox  |
-| Mathias Rangger | _noch einzutragen_ (zum Beispiel: README, Wetter-API mit `useWetter`-Hook, Fehler- und Ladezustände, Barrierefreiheit)                                                              |
+| Mathias Rangger | README (Aufbau, Stand der Umsetzung, Anleitung für den API-Schlüssel, `.env.example`); Überarbeitung der Oberfläche (Farbschema mit WCAG-AA-Kontrast, Layout, mobile Ansicht, sichtbarer Fokus, Skip-Link, Footer); Wetter-API mit `wetterApi.ts` und `useWetter`-Hook (loading/success/error, Wetterleiste, Sperre der Außenplätze bei Regen und Schnee, Wetterort und Quellenhinweis); verständliche Fehlermeldung im Chat; Seitentitel pro Seite (`useDokumentTitel`); Fokus nach Seitenwechsel; `strict` und `.gitignore` |
 
 ## Einsatz von KI
 
@@ -201,7 +198,7 @@ prüft der Code (siehe oben).
 | Person          | Tool / Modell | Art der Nutzung |
 | --------------- | ------------- | --------------- |
 | Jürgen          | Claude Code, Claude Opus 5.5 | Hilfe bei der Fehlersuche und Fehlerbehebung, bei Problemlösungen sowie Lösungsvorschläge |
-| Mathias Rangger | Claude Code, Claude Sonnet 5.5 | README überarbeitet und strukturiert (Ausgangsbasis: Code und Commit-Historie) |
+| Mathias Rangger | Claude Code, Claude Sonnet 5.5 | Unterstützung bei Planung und Umsetzung meiner oben genannten Änderungen (Code, Stylesheet und README-Texte) sowie bei der Prüfung von Build und Browser-Verhalten. Jede Änderung wurde mir vor dem Commit gezeigt und von mir freigegeben. |
 
 ## Hinweis
 
