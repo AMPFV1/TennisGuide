@@ -23,5 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+# Zweite Lock-Datei (pnpm): im Repository gilt die package-lock.json von npm
+pnpm-lock.yaml
+
 # API-Schluessel nicht ins Repository!
 .env

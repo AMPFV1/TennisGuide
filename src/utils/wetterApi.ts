@@ -1,18 +1,16 @@
 // Holt die Wettervorhersage von Open-Meteo (https://open-meteo.com, kostenlos, ohne API-Schlüssel)
 import type { Wetter, WetterArt } from '../typen/buchung.ts';
-
-// Standort des Vereins: Wien (der Verein ist fiktiv)
-const BREITE = 48.21;
-const LAENGE = 16.37;
+import { verein } from '../daten/verein.ts';
 
 // heute + 7 Tage = der Buchungszeitraum
 const TAGE = 8;
 
+// Der Ort kommt aus den Vereinsdaten (src/daten/verein.ts)
 const URL =
   'https://api.open-meteo.com/v1/forecast' +
-  `?latitude=${BREITE}&longitude=${LAENGE}` +
+  `?latitude=${verein.breite}&longitude=${verein.laenge}` +
   '&daily=weather_code,temperature_2m_max' +
-  `&timezone=Europe%2FVienna&forecast_days=${TAGE}`;
+  `&timezone=${encodeURIComponent(verein.zeitzone)}&forecast_days=${TAGE}`;
 
 // So sieht die Antwort von Open-Meteo aus (nur die Felder, die wir brauchen)
 interface OpenMeteoAntwort {

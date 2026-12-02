@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import useDokumentTitel from '../hooks/useDokumentTitel.ts';
 
 function Startseite(): React.JSX.Element {
+  useDokumentTitel('Startseite');
+
   return (
     <>
       <section id='verein' className='hero' aria-label='Vorstellung des Vereins'>

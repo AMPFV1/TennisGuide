@@ -8,6 +8,7 @@ import KachelListe from '../komponenten/KachelListe.tsx';
 import type { Buchung, Buchungsentwurf, Kachel, Trainer } from '../typen/buchung.ts';
 import useAI from '../hooks/useAI.ts';
 import useWetter from '../hooks/useWetter.ts';
+import useDokumentTitel from '../hooks/useDokumentTitel.ts';
 import { erstelleBrunoPrompt } from '../utils/brunoPrompt.ts';
 import { leseDatenblock, leseKacheln } from '../utils/datenblock.ts';
 import { plaetze } from '../daten/plaetze.ts';
@@ -35,6 +36,8 @@ const leererEntwurf: Buchungsentwurf = {
 };
 
 function PlatzBuchung(): React.JSX.Element {
+  useDokumentTitel('Platz buchen');
+
   // Kommt man von der Trainerseite, steht im state, welcher Trainer gewaehlt wurde
   const location = useLocation();
   const navigate = useNavigate();
