@@ -531,3 +531,9 @@ button:disabled {
     transition: none !important;
   }
 }
+
+/* Ladeanzeige für per React.lazy nachgeladene Seiten */
+.ladeanzeige {
+  padding: 2rem 1rem;
+  text-align: center;
+}
