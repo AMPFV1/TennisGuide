@@ -1,10 +1,9 @@
 import type { Nachricht } from '../typen/ai.ts';
+import { ApiFehler } from './fehlertext.ts';
 
-const API_URL = 'https://openrouter.ai/api/v1/chat/completions';
-const API_KEY = import.meta.env.VITE_OPENROUTER_API_KEY as string | undefined;
-
-//export const STANDARD_MODELL = 'google/gemma-4-31b-it:free';
-const MODELL = 'nvidia/nemotron-3.5-super-vl:free';
+// Der Aufruf geht an die eigene Server-Funktion (api/chat.ts). Sie kennt den
+// API-Schluessel und das Modell, der Browser sieht beides nie.
+const API_URL = '/api/chat';
 
 export async function chatStream(
   nachrichten: Nachricht[],
@@ -16,19 +15,12 @@ export async function chatStream(
 
     const antwort = await fetch(API_URL, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${API_KEY}`,
-      },
-      body: JSON.stringify({
-        model: MODELL,
-        messages: nachrichten,
-        stream: true, // Streaming einschalten
-      }),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: nachrichten }),
     });
 
     if (!antwort.ok) {
-      throw new Error(`API Fehler: ${antwort.status}`);
+      throw new ApiFehler(antwort.status);
     }
 
     const reader = antwort.body?.getReader();
@@ -73,6 +65,7 @@ export async function chatStream(
       }
     }
   } catch (fehler) {
+    // Fehler unverändert weitergeben, die Übersetzung passiert in useAI (chatFehlertext)
     onFehler(fehler instanceof Error ? fehler : new Error('Unbekannter Fehler'));
   }
 }

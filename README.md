@@ -77,10 +77,15 @@ gehört **nicht** ins Repository, jede Person legt ihren eigenen an.
 4. In `.env` eintragen (die Datei entsteht durch `cp .env.example .env`):
 
    ```bash
-   VITE_OPENROUTER_API_KEY=sk-or-...
+   OPENROUTER_API_KEY=sk-or-...
    ```
 
 5. Den Entwicklungsserver neu starten, denn Vite liest `.env` nur beim Start.
+
+Der Schlüssel hat bewusst **kein** `VITE_`-Präfix: Der Browser ruft nur `/api/chat` auf. Lokal leitet
+der Vite-Dev-Server die Anfrage mit dem Schlüssel an OpenRouter weiter, auf Vercel übernimmt das die
+Funktion `api/chat.ts` (Umgebungsvariable `OPENROUTER_API_KEY` in den Projekteinstellungen). So
+steht der Schlüssel nie im JavaScript der Seite.
 
 Die Datei `.env` im Projektstamm ist über `.gitignore` vom Repository ausgeschlossen und wird
 **nicht** eingecheckt. Den Schlüssel auch nicht in Chats, Screenshots oder Issues teilen.
