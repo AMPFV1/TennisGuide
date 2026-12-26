@@ -1,4 +1,5 @@
 import type { Nachricht } from '../typen/ai.ts';
+import { ApiFehler } from './fehlertext.ts';
 
 // Der Aufruf geht an die eigene Server-Funktion (api/chat.ts). Sie kennt den
 // API-Schluessel und das Modell, der Browser sieht beides nie.
@@ -19,7 +20,7 @@ export async function chatStream(
     });
 
     if (!antwort.ok) {
-      throw new Error(`API Fehler: ${antwort.status}`);
+      throw new ApiFehler(antwort.status);
     }
 
     const reader = antwort.body?.getReader();
@@ -64,6 +65,7 @@ export async function chatStream(
       }
     }
   } catch (fehler) {
+    // Fehler unverändert weitergeben, die Übersetzung passiert in useAI (chatFehlertext)
     onFehler(fehler instanceof Error ? fehler : new Error('Unbekannter Fehler'));
   }
 }
