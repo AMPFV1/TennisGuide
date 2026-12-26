@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { Nachricht } from '../typen/ai.ts';
 import { chatStream } from '../utils/aiStream.ts';
+import { chatFehlertext } from '../utils/fehlertext.ts';
 
 interface UseAIOptionen {
   systemPrompt?: string;
@@ -64,7 +65,8 @@ function useAI(optionen: UseAIOptionen = {}): UseAIErgebnis {
       },
       // fehler
       (err) => {
-        setFehler(err.message);
+        // fertig formulierter Satz statt Rohtext der API
+        setFehler(chatFehlertext(err));
         setIsStreaming(false);
         setNachrichten((prev) => {
           const letzte = prev[prev.length - 1];
