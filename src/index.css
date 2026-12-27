@@ -486,6 +486,7 @@ button:disabled {
 }
 .entwurf-liste dd {
   margin: 0 0 0.5rem;
+  overflow-wrap: anywhere;
 }
 @media (min-width: 480px) {
   .entwurf-liste {
@@ -512,6 +513,7 @@ button:disabled {
   list-style: none;
 }
 .buchungs-liste li {
+  overflow-wrap: anywhere;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
