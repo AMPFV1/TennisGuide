@@ -63,7 +63,9 @@ function Chatbox({
   return (
     <section className='chatbox' aria-labelledby='chatbox-titel'>
       <header className='chatbox-kopf'>
-        <h2 id='chatbox-titel'>🧹 Platzwart Bruno</h2>
+        <h2 id='chatbox-titel'>
+          <span aria-hidden='true'>🧹</span> Platzwart Bruno
+        </h2>
         <small className='ki-hinweis'>KI-Chatbot · Antworten sind KI-generiert</small>
       </header>
 
@@ -118,7 +120,7 @@ function Chatbox({
           maxLength={MAX_ZEICHEN}
         />
         <button onClick={handleSenden} disabled={isStreaming || !eingabe.trim()}>
-          Aufschlag 🎾
+          Aufschlag <span aria-hidden='true'>🎾</span>
         </button>
         <button onClick={onZuruecksetzen} disabled={isStreaming}>
           Neues Match

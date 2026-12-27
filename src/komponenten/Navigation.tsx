@@ -9,7 +9,9 @@ function Navigation(): React.JSX.Element {
 
   return (
     <header className='seitenkopf'>
-      <h1>🎾 TC Netzroller</h1>
+      <h1>
+        <span aria-hidden='true'>🎾</span> TC Netzroller
+      </h1>
       <nav aria-label='Hauptnavigation'>
         <ul>
           <li>
