@@ -476,15 +476,23 @@ button:disabled {
 }
 .entwurf-liste {
   display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 0.35rem 1rem;
+  grid-template-columns: 1fr;
   margin: 0 0 1rem;
 }
 .entwurf-liste dt {
   font-weight: 600;
 }
 .entwurf-liste dd {
-  margin: 0;
+  margin: 0 0 0.5rem;
+}
+@media (min-width: 480px) {
+  .entwurf-liste {
+    grid-template-columns: max-content 1fr;
+    gap: 0.35rem 1rem;
+  }
+  .entwurf-liste dd {
+    margin-bottom: 0;
+  }
 }
 .entwurf-fehlt {
   color: var(--fehler);
@@ -519,17 +527,6 @@ button:disabled {
 .buchungs-liste li button:hover:not(:disabled) {
   background-color: var(--fehler-hell);
   border-color: var(--fehler);
-}
-
-/* ---------- Kleine Bildschirme (ab 320 px) ---------- */
-@media (max-width: 480px) {
-  .entwurf-liste {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-  .entwurf-liste dd {
-    margin-bottom: 0.5rem;
-  }
 }
 
 /* Bewegung reduzieren, wenn das Betriebssystem es wünscht */
