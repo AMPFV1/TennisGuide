@@ -124,10 +124,15 @@ a {
 main {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.75rem;
   /* Platz reservieren: Beim Nachladen einer Seite (React.lazy) ist main kurz fast leer.
      Ohne Mindesthöhe springt die Fußzeile nach unten (Layout Shift, CLS). */
   min-height: 80vh;
+}
+@media (min-width: 480px) {
+  main {
+    padding: 1rem;
+  }
 }
 /* main wird nur per Skript fokussiert (Seitenwechsel, Skip-Link) und ist nicht bedienbar,
    deshalb kein Fokusrahmen um die ganze Seite */
@@ -508,9 +513,6 @@ button:disabled {
 
 /* ---------- Kleine Bildschirme (ab 320 px) ---------- */
 @media (max-width: 480px) {
-  main {
-    padding: 0.75rem;
-  }
   .kachel-liste,
   .chatbox-tippt {
     margin-left: 0;
