@@ -104,7 +104,9 @@ a {
   list-style: none;
 }
 .seitenkopf nav a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 0.4rem 0.9rem;
   border-radius: 999px;
   color: #fff;
