@@ -22,7 +22,12 @@ function BuchungsListe({ buchungen, onStornieren }: BuchungsListeProps): React.J
               {formatiereDatumMitTag(buchung.datum)} um {formatiereUhrzeit(buchung.uhrzeit)} –{' '}
               {platz?.name} – {formatiereArt(buchung.art)} –{' '}
               {buchung.namen.join(', ')}{' '}
-              <button onClick={() => onStornieren(buchung.id)}>Stornieren</button>
+              <button onClick={() => onStornieren(buchung.id)}>
+                Stornieren
+                <span className='visuell-versteckt'>
+                  : {formatiereDatumMitTag(buchung.datum)} um {formatiereUhrzeit(buchung.uhrzeit)}
+                </span>
+              </button>
             </li>
           );
         })}
