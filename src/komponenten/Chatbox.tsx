@@ -31,7 +31,8 @@ function Chatbox({
 
   // auch scrollen, wenn die Kacheln auftauchen (isStreaming wird false)
   useEffect(() => {
-    endeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    const wenigBewegung = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    endeRef.current?.scrollIntoView({ behavior: wenigBewegung ? 'auto' : 'smooth', block: 'end' });
   }, [nachrichten, isStreaming]);
 
   useEffect(() => {

@@ -75,6 +75,7 @@ a {
 }
 .skip-link:focus {
   top: 0.5rem;
+  outline-color: #fff;
 }
 
 /* ---------- Kopfzeile und Navigation ---------- */
@@ -541,6 +542,7 @@ button:disabled {
   * {
     scroll-behavior: auto !important;
     transition: none !important;
+    animation: none !important;
   }
 }
 
