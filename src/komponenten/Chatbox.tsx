@@ -26,16 +26,27 @@ function Chatbox({
   const [eingabe, setEingabe] = useState<string>('');
 
   const endeRef = useRef<HTMLDivElement | null>(null);
+  const verlaufRef = useRef<HTMLDivElement | null>(null);
+  const feldRef = useRef<HTMLInputElement | null>(null);
 
   // auch scrollen, wenn die Kacheln auftauchen (isStreaming wird false)
   useEffect(() => {
     endeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [nachrichten, isStreaming]);
 
+  useEffect(() => {
+    if (!isStreaming) return;
+    const aktiv = document.activeElement;
+    if (!aktiv || aktiv === document.body || aktiv.matches(':disabled')) {
+      verlaufRef.current?.focus({ preventScroll: true });
+    }
+  }, [isStreaming]);
+
   const handleSenden = async (): Promise<void> => {
-    if (!eingabe.trim()) return;
+    if (!eingabe.trim() || isStreaming) return;
     const text = eingabe;
     setEingabe('');
+    feldRef.current?.focus();
     await onSenden(text);
   };
 
@@ -55,7 +66,15 @@ function Chatbox({
         <small className='ki-hinweis'>KI-Chatbot · Antworten sind KI-generiert</small>
       </header>
 
-      <div className='chatbox-verlauf' aria-live='polite' aria-busy={isStreaming}>
+      <div
+        className='chatbox-verlauf'
+        ref={verlaufRef}
+        role='log'
+        aria-label='Chatverlauf'
+        aria-live='polite'
+        aria-busy={isStreaming}
+        tabIndex={0}
+      >
         {nachrichten.length === 0 && (
           <p className='chatbox-leer'>
             Servus, ich bin Bruno, der Platzwart vom TC Netzroller. 🧹 Frag mich
@@ -90,12 +109,12 @@ function Chatbox({
         </label>
         <input
           id='chatbox-feld'
+          ref={feldRef}
           value={eingabe}
           onChange={(e) => setEingabe(e.target.value)}
           onKeyDown={handleKeyDown}
           placeholder='Nachricht eingeben...'
           maxLength={MAX_ZEICHEN}
-          disabled={isStreaming}
         />
         <button onClick={handleSenden} disabled={isStreaming || !eingabe.trim()}>
           Aufschlag 🎾
