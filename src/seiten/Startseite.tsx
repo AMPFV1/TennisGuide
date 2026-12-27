@@ -67,7 +67,7 @@ function Startseite(): React.JSX.Element {
       <div className='guide'>
 
       <section id='grundlagen' aria-label='Bereich Grundlagen'>
-        <h2>Grundlagen</h2>
+        <h3>Grundlagen</h3>
         <article>
           <p>
             Tennis ist ein beliebter Sport, der sowohl im Einzel als auch im
@@ -88,7 +88,7 @@ function Startseite(): React.JSX.Element {
       </section>
 
       <section id='schlaege' aria-label='Bereich Schläge'>
-        <h2>Schläge</h2>
+        <h3>Schläge</h3>
         <article>
           <p>
             Es gibt verschiedene Schläge im Tennis, die jeweils unterschiedliche
@@ -109,7 +109,7 @@ function Startseite(): React.JSX.Element {
       </section>
 
       <section id='training' aria-label='Bereich Training'>
-        <h2>Training</h2>
+        <h3>Training</h3>
         <article>
           <p>
             Regelmäßiges Training ist entscheidend, um die Fähigkeiten im Tennis
