@@ -5,6 +5,8 @@ React-Anwendung eines fiktiven Tennisvereins, entstanden als Einsendeaufgabe 2 i
 aus ESA 1 wurde dafür mit React, TypeScript und React Router neu aufgebaut und um einen
 KI-Platzwart erweitert, mit dem Mitglieder Plätze, Trainer und Trainingsgeräte per Chat buchen.
 
+**Live-Anwendung:** <https://tennis-guide-gamma.vercel.app/>
+
 ## Für wen ist die App?
 
 Für Vereinsmitglieder und Interessierte des TC Netzroller. Sie finden dort Informationen zum
@@ -43,6 +45,34 @@ Verein und zu den Grundlagen des Tennisspiels und buchen Plätze, ohne Formulare
 | KI-Feature mit Streaming                   | umgesetzt (Bruno über OpenRouter)                                     |
 | Externe REST-API mit loading/success/error | umgesetzt (Wetter von Open-Meteo, `useWetter`). Belegung ist Mock    |
 | `.env` für den API-Schlüssel               | umgesetzt (`.env.example` als Vorlage)                                |
+
+## Screenshots
+
+### Desktop
+
+![Startseite am Desktop: Kopfzeile mit Menü, darunter die Begrüßung und drei Karten nebeneinander](docs/screenshots/desktop-startseite.png)
+
+![Platzbuchung am Desktop: links der Chat mit Bruno, rechts Buchungsentwurf und Wetter](docs/screenshots/desktop-buchung.png)
+
+### Mobil (320 px)
+
+<img src="docs/screenshots/mobil-startseite.png" width="320" alt="Startseite am Handy: Menü und Begrüßung untereinander"> <img src="docs/screenshots/mobil-buchung.png" width="320" alt="Platzbuchung am Handy: der Chat mit Bruno in voller Breite">
+
+## Lighthouse-Scores
+
+Gemessen am 28.12.2026 auf der Live-URL, Modus „Mobil“.
+
+| Seite        | Performance | Accessibility |
+| ------------ | ----------- | ------------- |
+| Startseite   | 96          | 100           |
+| Platzbuchung | 89          | 100           |
+| Trainer      | 95          | 100           |
+
+![Lighthouse-Ergebnis der Startseite: Leistung 96, Barrierefreiheit 100](docs/screenshots/lighthouse-startseite.png)
+
+![Lighthouse-Ergebnis der Platzbuchung: Leistung 89, Barrierefreiheit 100](docs/screenshots/lighthouse-buchung.png)
+
+![Lighthouse-Ergebnis der Trainerseite: Leistung 95, Barrierefreiheit 100](docs/screenshots/lighthouse-trainer.png)
 
 ## Voraussetzungen
 
@@ -204,6 +234,16 @@ prüft der Code (siehe oben).
 | --------------- | ------------- | --------------- |
 | Jürgen          | Claude Code, Claude Opus 5.5 | Hilfe bei der Fehlersuche und Fehlerbehebung, bei Problemlösungen sowie Lösungsvorschläge |
 | Mathias Rangger | Claude Code, Claude Sonnet 5.5 | Unterstützung bei Planung und Umsetzung meiner oben genannten Änderungen (Code, Stylesheet und README-Texte) sowie bei der Prüfung von Build und Browser-Verhalten. Jede Änderung wurde mir vor dem Commit gezeigt und von mir freigegeben. |
+
+## Persönlicher Rückblick
+
+### Jürgen
+
+_folgt_
+
+### Mathias Rangger
+
+_folgt_
 
 ## Hinweis
 
