@@ -240,7 +240,22 @@ prüft der Code (siehe oben).
 
 ### Jürgen
 
-_folgt_
+In diesem Semester habe ich gelernt, wie man eine Anwendung so baut, dass sie auf
+unterschiedlich großen Geräten funktioniert, zum Beispiel mit Mobile First und Media Queries.
+Dieses Wissen über Responsive Design bringt mir viel für die Praxis, denn auch dort haben wir oft
+das Problem mit unterschiedlichen Bildschirmformaten.
+
+Andere Webentwicklungskurse, die ich kenne, haben sich auf HTML, CSS und JavaScript beschränkt.
+Hier habe ich nicht nur die Syntax kennengelernt, sondern wirklich gelernt, eine ganze Anwendung
+zu entwickeln. Ich weiß jetzt endlich, wie man dabei nach Best Practices vorgeht: wie eine
+Webanwendung für Responsive Design und Barrierefreiheit gestaltet und wie sie im Hintergrund
+aufgebaut sein muss. React kannte ich vorher noch nicht, und auch TypeScript war mir nicht
+geläufig. Beides habe ich hier kennengelernt und auch gelernt, wie man es einsetzt.
+
+Beim nächsten Projekt würde ich wieder React und TypeScript verwenden, weil mir das Entwickeln
+damit besser gefällt. Das CSS würde ich von Anfang an nach Mobile First aufbauen. Auch KI möchte
+ich öfter in Anwendungen einsetzen. Dieses Projekt hat mir gezeigt, dass es dafür oft keine
+großen, teuren Modelle braucht, denn auch mit kleinen, kostenlosen Modellen ist viel möglich.
 
 ### Mathias Rangger
 
