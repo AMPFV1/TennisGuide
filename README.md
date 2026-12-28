@@ -213,7 +213,7 @@ Für einen echten Einsatz im Verein wären noch nötig:
 
 | Person          | Aufgaben                                                                                                                                                                            |
 | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Jürgen          | Projektaufbau (Vite, React, Router), Startseite und Styling aus ESA 1, Platzbuchung, `useAI`-Hook und Streaming, Bruno-Prompt, Datenblock, Verfügbarkeitsprüfung, Kacheln, Chatbox  |
+| Jürgen          | Projektaufbau (Vite, React, Router), Startseite und Styling aus ESA 1, Platzbuchung, `useAI`-Hook und Streaming, Bruno-Prompt, Datenblock, Verfügbarkeitsprüfung, Kacheln, Chatbox; Responsive Design und Barrierefreiheit (Mobile First, Fokusführung, Screenreader-Texte), Deployment-Nachweis mit Screenshots und Lighthouse |
 | Mathias Rangger | README (Aufbau, Stand der Umsetzung, Anleitung für den API-Schlüssel, `.env.example`); Überarbeitung der Oberfläche (Farbschema mit WCAG-AA-Kontrast, Layout, mobile Ansicht, sichtbarer Fokus, Skip-Link, Footer); Wetter-API mit `wetterApi.ts` und `useWetter`-Hook (loading/success/error, Wetterleiste, Sperre der Außenplätze bei Regen und Schnee, Wetterort und Quellenhinweis); verständliche Fehlermeldung im Chat; Seitentitel pro Seite (`useDokumentTitel`); Fokus nach Seitenwechsel; `strict` und `.gitignore` |
 
 ## Einsatz von KI
@@ -233,6 +233,7 @@ prüft der Code (siehe oben).
 | Person          | Tool / Modell | Art der Nutzung |
 | --------------- | ------------- | --------------- |
 | Jürgen          | Claude Code, Claude Opus 5.5 | Hilfe bei der Fehlersuche und Fehlerbehebung, bei Problemlösungen sowie Lösungsvorschläge |
+| Jürgen          | Claude Code, Claude Opus 5.6 | Unterstützung bei Responsive Design und Barrierefreiheit: Analyse der App, Vorschläge, Umsetzung im Code, Browser-Tests sowie Screenshots und README-Texte. Die Änderungen habe ich schrittweise übernommen und selbst committet. |
 | Mathias Rangger | Claude Code, Claude Sonnet 5.5 | Unterstützung bei Planung und Umsetzung meiner oben genannten Änderungen (Code, Stylesheet und README-Texte) sowie bei der Prüfung von Build und Browser-Verhalten. Jede Änderung wurde mir vor dem Commit gezeigt und von mir freigegeben. |
 
 ## Persönlicher Rückblick
